@@ -219,5 +219,35 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
 <footer><div class="wrap"><span>© 2026 Stag · Assistente de IA no WhatsApp</span><span>Instagram e TikTok: <a href="https://instagram.com/stag_.ia" target="_blank" style="color:var(--verde)">@stag_.ia</a></span></div></footer>
 
+<script>
+// Funil do site (GoatCounter, sem cookies): quais partes a pessoa viu, onde clicou e onde estava quando saiu.
+window.goatcounter = { allow_local: false };
+(function () {
+  var nomes = { hero: 'topo', como: 'como-funciona', faz: 'o-que-faz', chatsec: 'conversa', seguranca: 'seguranca', planos: 'planos', faq: 'duvidas', final: 'final' };
+  var vistas = {}, ultima = 'topo', baixou = false, saiu = false;
+  function ev(p) { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: p, title: p, event: true }); }
+  function nomeDe(s) { return nomes[s.id] || nomes[(s.className || '').split(' ')[0]]; }
+  var obs = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      var n = nomeDe(e.target); if (!n) return;
+      ultima = n;
+      if (!vistas[n]) { vistas[n] = 1; ev('viu-' + n); }
+    });
+  }, { threshold: 0.4 });
+  document.querySelectorAll('section').forEach(function (s) { obs.observe(s); });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a'); if (!a) return;
+    var h = a.getAttribute('href') || '', s = a.closest('section'), onde = s ? nomeDe(s) : 'menu';
+    if (/\.zip$/.test(h)) { baixou = true; ev('clicou-baixar'); ev('clicou-baixar-' + onde); }
+    else if (/kiwify/.test(h)) ev('clicou-assinar');
+    else if (/ig\.me|instagram\.com/.test(h)) ev('clicou-instagram');
+  });
+  function sair() { if (saiu) return; saiu = true; ev(baixou ? 'saiu-depois-de-baixar' : 'saiu-sem-baixar-em-' + ultima); }
+  addEventListener('pagehide', sair);
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') sair(); });
+})();
+</script>
+<script data-goatcounter="https://stagia.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
