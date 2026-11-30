@@ -98,6 +98,12 @@ details p{color:var(--cinza);margin-top:12px}
 footer{border-top:1px solid #ffffff10;padding:30px 0;color:var(--cinza);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 .centro{text-align:center}.centro .sub{margin:0 auto}
+.modal{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;padding:20px}
+.modal.aberto{display:flex}
+.modal .caixa{position:relative;width:100%;max-width:960px}
+.modal .player{position:relative;padding-top:56.25%;border-radius:14px;overflow:hidden;background:#000}
+.modal iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.modal .fechar{position:absolute;top:-46px;right:0;background:none;border:0;color:#fff;font-size:34px;line-height:1;cursor:pointer;padding:4px 8px}
 @media (max-width:860px){
   nav{display:none}
   .hero .wrap,.chatsec .wrap{grid-template-columns:1fr}
@@ -120,7 +126,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     <span class="tag">IA no seu WhatsApp · 7 dias grátis</span>
     <h1>Você pede.<br><span class="verde">O Stag resolve.</span></h1>
     <p class="sub">Um assistente de inteligência artificial que mora no seu WhatsApp. Ele resume o seu dia, responde quem quer marcar horário com você, faz reservas e pede orçamentos. Tudo por mensagem, do jeito que você falaria com alguém de confiança.</p>
-    <div class="ctas"><a class="btn" href="download/assistente-pc.zip" download>Testar grátis por 7 dias</a><a class="btn sec" href="#planos">Ver o plano</a><a class="btn sec" href="#como">Ver como funciona</a></div>
+    <div class="ctas"><a class="btn" href="download/assistente-pc.zip" download>Testar grátis por 7 dias</a><a class="btn sec" href="#planos">Ver o plano</a><a class="btn sec" href="#como">Ver como funciona</a><a class="btn sec" id="abrirVideo" href="https://www.youtube.com/watch?v=xs8EeBqb_rU" target="_blank" rel="noopener">▶ Assistir ao vídeo</a></div>
     <p class="nota">Windows 10 ou 11 · instalou e se cadastrou, já pode usar por 7 dias, sem cartão</p>
     <p class="nota">Sem app novo no celular. Antes de falar em seu nome, ele sempre pede o seu ok.</p>
   </div>
@@ -218,6 +224,28 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 </div></section>
 
 <footer><div class="wrap"><span>© 2026 Stag · Assistente de IA no WhatsApp</span><span>Instagram e TikTok: <a href="https://instagram.com/stag_.ia" target="_blank" style="color:var(--verde)">@stag_.ia</a></span></div></footer>
+
+<div class="modal" id="modalVideo" role="dialog" aria-modal="true" aria-label="Vídeo de apresentação do Stag">
+  <div class="caixa"><button class="fechar" type="button" aria-label="Fechar">✕</button><div class="player"></div></div>
+</div>
+
+<script>
+// Vídeo de apresentação numa janela por cima da página; ao fechar o player é removido (o vídeo para).
+// Sem JavaScript, o botão abre o YouTube em nova aba.
+(function () {
+  var botao = document.getElementById('abrirVideo'), modal = document.getElementById('modalVideo'), player = modal.querySelector('.player');
+  function fechar() { modal.classList.remove('aberto'); player.innerHTML = ''; }
+  botao.addEventListener('click', function (e) {
+    e.preventDefault();
+    player.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/xs8EeBqb_rU?autoplay=1&rel=0" title="Stag: seu assistente de IA no WhatsApp" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+    modal.classList.add('aberto');
+    if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'clicou-video', title: 'clicou-video', event: true });
+  });
+  modal.querySelector('.fechar').addEventListener('click', fechar);
+  modal.addEventListener('click', function (e) { if (e.target === modal) fechar(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal.classList.contains('aberto')) fechar(); });
+})();
+</script>
 
 <script>
 // Funil do site (GoatCounter, sem cookies): quais partes a pessoa viu, onde clicou e onde estava quando saiu.
